@@ -1,12 +1,12 @@
 <template>
   <nuxt-link class="artist-teaser" :to="localePath(`/artistes/${data.slug}`)">
-    <template v-if="data.cover != null">
+    <template v-if="coverUrl != null">
       <nuxt-img
         loading="lazy"
         class="absolute object-cover top-0 left-0 w-full h-full opacity-0 transition-opacity duration-500"
         :class="{ 'opacity-100': loaded }"
         provider="strapi"
-        :src="data.cover.formats.small.url"
+        :src="coverUrl"
         @load="loaded = true"
       />
     </template>
@@ -37,6 +37,12 @@ export default {
     return {
       loaded: false,
     }
+  },
+  computed: {
+    coverUrl() {
+      const cover = this.data?.cover
+      return cover?.formats?.small?.url || cover?.url || null
+    },
   },
 }
 </script>

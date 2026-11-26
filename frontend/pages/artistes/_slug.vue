@@ -95,12 +95,12 @@
       </div>
 
       <div>
-        <template v-if="group[0].cover?.formats?.medium?.url != null">
+        <template v-if="coverUrl != null">
           <nuxt-img
             loading="lazy"
             class="w-full h-auto"
             provider="strapi"
-            :src="group[0].cover.formats?.medium?.url"
+            :src="coverUrl"
           />
         </template>
       </div>
@@ -224,6 +224,15 @@ export default {
     }
   },
   computed: {
+    coverUrl() {
+      const cover = this.group?.[0]?.cover
+      return (
+        cover?.formats?.medium?.url ||
+        cover?.formats?.small?.url ||
+        cover?.url ||
+        null
+      )
+    },
     musicGroupSlugs: {
       get() {
         return this.$store.state.musicGroupSlugs
