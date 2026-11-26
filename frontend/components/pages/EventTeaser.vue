@@ -20,8 +20,8 @@
     <div class="flex">
       <svg
         v-if="event.badge"
-        class="ml-auto -mt-5 h-16"
-        :class="`text-${event.canton.abbreviation}`"
+        class="-mt-5 h-16 w-full"
+        :class="event.canton && `text-${event.canton.abbreviation}`"
       >
         <use :href="`${icons}#${event.badge}-${$i18n.locale}`"></use>
       </svg>
